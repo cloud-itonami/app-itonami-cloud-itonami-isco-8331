@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-833-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8331",
+  "ontologySha256": "3270114a9c6b28c3017c862123218cefdb412bcca3cc6316628d676464774b17",
+  "ontologyMetadataSha256": "0ff87843b3127d02fa4ea058c75f4d58f6aa38345bd2ec10a789adf545c10c95",
+  "sdkTreeSha256": "0c048e8b5da3f155d5a406b9f737c7fb0fb8d431729bdaf740f2474959d76b18",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "da83c838d342b9004285bc6a2f1f92148e2c9458527952ecec6fcbf1bbc24473"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e0aa27381b932753f1427e07db7d1645914ab2845646004b80a6cbaa777612a9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "37387556d03257c38a7adfb2f233ac3b5857cc23e6c81e63838e8087eaf46c5a"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "bcd5db21dd2aa44725dc63e229813884548d87090ba9ec54f06722678dd06a9d"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateTrip.ts",
+      "sha256": "f23ebaba27ed51dfc2a66724b25a70d06579f7ab50c2fa0cb0c576ff1dfcb5c2"
+    },
+    {
+      "path": "sdk/ontology/actions/logBoardingEvent.ts",
+      "sha256": "453db238287c0bc9155e60d69a9d69e7fd6317b80076332870b2c1a5dabb51af"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPreTripInspection.ts",
+      "sha256": "cf5a84649d431802fbf520fc0b784bc44f7f0882b4c535e193fb1181ab4715f2"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernorDecision.ts",
+      "sha256": "5f677ce37d4ea8fc884a00302f28ba281da021f0fb4f32dc44a6e27b240d00d8"
+    },
+    {
+      "path": "sdk/ontology/actions/renewDriverCredential.ts",
+      "sha256": "40867ac0d1e9ed78aa7fbbd18cf24142a74d9aac558d4d7d2c45c3a7248429d4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "06e745484c3de78ef7b34882e77253cc8af8510be94dfe62cfa0b361eb067614"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "bc7aef68be996dc7aad15eec825e48edc5a1721f18c8d0e5a381bb6d1d8cb64b"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "9bdf37d630a508547028fdfa653fed4f5b4ede5c2a61fe6018b6e4f4cd4ae8d5"
+    },
+    {
+      "path": "sdk/ontology/objects/BoardingLogEntry.ts",
+      "sha256": "8838589592b0bd5273f4ea62e10ad5ded139e2dc42efa20022fe248f5c0ca25a"
+    },
+    {
+      "path": "sdk/ontology/objects/DriverCredential.ts",
+      "sha256": "fdcf6f05939cf7c66315d5dc47363ddf1dd06a0de11fe0f95537fcb3631c54fa"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "7d6ca31be7af2b42f192728bf9571c2820549eb0d1125d7e82dc3c8fd88ebebc"
+    },
+    {
+      "path": "sdk/ontology/objects/TripRecord.ts",
+      "sha256": "b7db9ba641a01f62bdc24c13f230324ff9927201046fbb0419c6c8935f27e19c"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleInspectionRecord.ts",
+      "sha256": "ed8afa20b29b654b054b4142d4099c69fc289340f4a45f9e206145f1c5d1ad6a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
