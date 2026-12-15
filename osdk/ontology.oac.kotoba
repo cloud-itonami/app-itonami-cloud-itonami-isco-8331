@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-8331
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.passengertransportpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-8331")
+  (:iri-base "https://itonami.cloud/ns/passenger-transport-practice#")
+
+  (class :passenger-transport-practice/VehicleInspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/vehicleId :passenger-transport-practice/inspectionTimestamp :passenger-transport-practice/brakePressureResult :passenger-transport-practice/tirePressureResult :passenger-transport-practice/inspectionPassed :passenger-transport-practice/robotOperatorId])
+    (:invariant "Hard invariants always hold: no trip may proceed without a passed inspection and a valid driver credential; governor decisions are immutable")
+    (:meaning "governor"))
+
+  (class :passenger-transport-practice/BoardingLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/tripId :passenger-transport-practice/eventTimestamp :passenger-transport-practice/passengerCount :passenger-transport-practice/eventDirection :passenger-transport-practice/stopCode])
+    (:invariant "The actor pipeline follows :intake -> :advise -> :govern -> :decide -> :commit with :request-approval for escalation and :hold for hard inva")
+    (:meaning "actor"))
+
+  (class :passenger-transport-practice/TripRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/driverId :passenger-transport-practice/vehicleId :passenger-transport-practice/departureTimestamp :passenger-transport-practice/terminationTimestamp :passenger-transport-practice/totalPassengers :passenger-transport-practice/tripStatus])
+    (:invariant "The advisor stage evaluates trip feasibility based on vehicle readiness, driver availability, and route constraints before governance.")
+    (:meaning "advisor"))
+
+  (class :passenger-transport-practice/DriverCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/driverName :passenger-transport-practice/licenseNumber :passenger-transport-practice/licenseExpiryDate :passenger-transport-practice/iscoOccupationCode :passenger-transport-practice/activeStatus])
+    (:invariant "Every state transition in the actor pipeline produces an immutable audit ledger entry with a verifiable payload hash.")
+    (:meaning "audit-trail"))
+
+  (class :passenger-transport-practice/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/decisionTimestamp :passenger-transport-practice/decisionOutcome :passenger-transport-practice/governorReason :passenger-transport-practice/hardInvariantBreached :passenger-transport-practice/escalationRequired])
+    (:invariant "Boarding log entries are captured in real-time by the robotics agent and cannot be retroactively modified; corrections require a new compens")
+    (:meaning "robotics-agent"))
+
+  (class :passenger-transport-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:passenger-transport-practice/DomainGovernedArtifact])
+    (:primary-key :passenger-transport-practice/entityId)
+    (:required [:passenger-transport-practice/entityId :passenger-transport-practice/eventTimestamp :passenger-transport-practice/eventType :passenger-transport-practice/actorId :passenger-transport-practice/payloadHash :passenger-transport-practice/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit record in the practice's audit ledger, capturing state transitions and governance events for compliance and traceability."))
+
+  (relation :passenger-transport-practice/tripHasInspection
+    (:from :passenger-transport-practice/TripRecord)
+    (:to :passenger-transport-practice/VehicleInspectionRecord)
+    (:foreign-key :passenger-transport-practice/entityId))
+
+  (relation :passenger-transport-practice/tripHasBoardingLog
+    (:from :passenger-transport-practice/TripRecord)
+    (:to :passenger-transport-practice/BoardingLogEntry)
+    (:foreign-key :passenger-transport-practice/entityId))
+
+  (relation :passenger-transport-practice/driverAssignedToTrip
+    (:from :passenger-transport-practice/DriverCredential)
+    (:to :passenger-transport-practice/TripRecord)
+    (:foreign-key :passenger-transport-practice/entityId))
+
+  (relation :passenger-transport-practice/governorDecidedOnTrip
+    (:from :passenger-transport-practice/GovernorDecision)
+    (:to :passenger-transport-practice/TripRecord)
+    (:foreign-key :passenger-transport-practice/entityId))
+
+  (relation :passenger-transport-practice/auditLedgerCoversEntity
+    (:from :passenger-transport-practice/AuditLedgerEntry)
+    (:to :passenger-transport-practice/TripRecord)
+    (:foreign-key :passenger-transport-practice/entityId))
+
+  (action :passenger-transport-practice/register-pre-trip-inspection
+    (:target :passenger-transport-practice/VehicleInspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new VehicleInspectionRecord from the inspection robot's pre-trip check results, validating brake and tire pressure thresholds before allowing the trip to proceed."))
+
+  (action :passenger-transport-practice/log-boarding-event
+    (:target :passenger-transport-practice/BoardingLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a passenger boarding or alighting event captured by the boarding-log robot, updating the cumulative passenger count on the associated trip."))
+
+  (action :passenger-transport-practice/initiate-trip
+    (:target :passenger-transport-practice/TripRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new TripRecord in planned status, linking the assigned driver credential and vehicle, and triggering the governor pipeline for approval."))
+
+  (action :passenger-transport-practice/render-governor-decision
+    (:target :passenger-transport-practice/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produces a GovernorDecision record from the PassengerTransportGovernor evaluation, applying hard invariants and determining approve, reject, escalate, or hold outcome."))
+
+  (action :passenger-transport-practice/append-audit-entry
+    (:target :passenger-transport-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry recording a state transition or governance event, computing the payload hash for integrity verification."))
+
+  (action :passenger-transport-practice/renew-driver-credential
+    (:target :passenger-transport-practice/DriverCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the license expiry date and active status of a DriverCredential after successful renewal verification, ensuring the driver remains cleared for service."))
+
+)
