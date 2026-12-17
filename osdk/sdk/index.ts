@@ -1,23 +1,16 @@
-export {
-  appendAuditEntry,
-  initiateTrip,
-  logBoardingEvent,
-  registerPreTripInspection,
-  renderGovernorDecision,
-  renewDriverCredential,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  BoardingLogEntry,
-  DriverCredential,
-  GovernorDecision,
-  TripRecord,
-  VehicleInspectionRecord,
+  RepositoryAnchor,
+  Isco8331ConceptNode,
+  Isco8331CrosswalkEdge,
+  Isco8331Receipt,
+  Isco8331SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
