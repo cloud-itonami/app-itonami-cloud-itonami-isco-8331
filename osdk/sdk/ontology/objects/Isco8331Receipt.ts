@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TripRecord } from './TripRecord.js';
+import type { Isco8331SchemeEntry } from './Isco8331SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace VehicleInspectionRecord {
+export namespace Isco8331Receipt {
   export type PropertyKeys =
-    | 'brakePressureResult'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectionPassed'
-    | 'inspectionTimestamp'
-    | 'robotOperatorId'
-    | 'tirePressureResult'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vehicleId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly inspectionRecords: $SingleLinkAccessor<TripRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8331SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BrakePressureResult'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brakePressureResult: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace VehicleInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,27 +70,39 @@ export namespace VehicleInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionPassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionPassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly inspectionTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotOperatorId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotOperatorId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TirePressureResult'
+     *   display name: 'RootCid'
      */
-    readonly tirePressureResult: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace VehicleInspectionRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VehicleId'
+     *   display name: 'VerifiedAt'
      */
-    readonly vehicleId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<VehicleInspectionRecord, VehicleInspectionRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8331Receipt, Isco8331Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleInspectionRecord.Props = keyof VehicleInspectionRecord.Props,
-  > = $Osdk.Instance<VehicleInspectionRecord, OPTIONS, K>;
+    K extends keyof Isco8331Receipt.Props = keyof Isco8331Receipt.Props,
+  > = $Osdk.Instance<Isco8331Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof VehicleInspectionRecord.Props = keyof VehicleInspectionRecord.Props,
+    K extends keyof Isco8331Receipt.Props = keyof Isco8331Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface VehicleInspectionRecord extends $ObjectTypeDefinition {
+export interface Isco8331Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'VehicleInspectionRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8331Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: VehicleInspectionRecord.ObjectSet;
-    props: VehicleInspectionRecord.Props;
-    linksType: VehicleInspectionRecord.Links;
-    strictProps: VehicleInspectionRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'VehicleInspectionRecord';
-    description: 'A pre-trip mechanical and safety inspection of a passenger transport vehicle, logged by the inspection robot before each service run.';
-    displayName: 'Vehicle Inspection Record';
+    objectSet: Isco8331Receipt.ObjectSet;
+    props: Isco8331Receipt.Props;
+    linksType: Isco8331Receipt.Links;
+    strictProps: Isco8331Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8331Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8331.';
+    displayName: 'ISCO-8331 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface VehicleInspectionRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectionRecords: $ObjectMetadata.Link<TripRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8331SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BrakePressureResult'
+       *   display name: 'CanonicalTargetId'
        */
-      brakePressureResult: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface VehicleInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,27 +205,39 @@ export interface VehicleInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionPassed'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionTimestamp'
+       *   display name: 'ReceiptId'
        */
-      inspectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotOperatorId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TirePressureResult'
+       *   display name: 'RootCid'
        */
-      tirePressureResult: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface VehicleInspectionRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VehicleId'
+       *   display name: 'VerifiedAt'
        */
-      vehicleId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.VehicleInspectionRecord';
+    rid: 'ri.Isco8331Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const VehicleInspectionRecord = {
+export const Isco8331Receipt = {
   type: 'object',
-  apiName: 'VehicleInspectionRecord',
+  apiName: 'Isco8331Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.VehicleInspectionRecord',
+    rid: 'ri.Isco8331Receipt',
   },
-} satisfies VehicleInspectionRecord & { internalDoNotUseMetadata: { rid: string } } as VehicleInspectionRecord;
+} satisfies Isco8331Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8331Receipt;
